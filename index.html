@@ -692,25 +692,16 @@ let _boardThemeIdx = 0; // default: Glass
 // Now Red King col0, Blue King col7 — far apart. Allied kings won't be adjacent.
 // Castling: each king moves 2 toward its Rook (king-side = toward center in this layout)
 function initBoard(){
-  const b=Array(64).fill(null);
-  const P=(r,c,t,co)=>{b[r*8+c]={type:t,color:co}};
+  const b = Array(64).fill(null);
+  const P = (r,c,t,co) => { b[r*8+c] = {type:t,color:co}; };
 
   // Team A (bottom): Red + Gold
+
   // Red bottom-left
-  P(7,0,'R','red');  
-  P(7,1,'N','red');  
-  P(7,2,'Q','red');  
+  P(7,0,'R','red');
+  P(7,1,'N','red');
+  P(7,2,'Q','red');
   P(7,3,'K','red');
-
-  P(6,2,'P','red');
-  P(6,3,'B','red');
-  P(6,4,'B','red');
-  P(6,5,'P','red');
-
-  P(5,1,'P','red');
-  P(5,3,'P','red');
-  P(5,4,'P','red');
-  P(5,6,'P','red');
 
   // Gold bottom-right
   P(7,4,'K','gold');
@@ -718,28 +709,50 @@ function initBoard(){
   P(7,6,'N','gold');
   P(7,7,'R','gold');
 
+  // Bottom inner structure
+  P(6,2,'P','red');
+  P(6,3,'B','red');
+  P(6,4,'B','gold');
+  P(6,5,'P','gold');
+
+  P(5,1,'P','red');
+  P(5,3,'P','red');
+  P(5,4,'P','gold');
+  P(5,6,'P','gold');
+
+  // Edge pawns near rooks
+  P(4,0,'P','red');
+  P(4,7,'P','gold');
+
+
   // Team B (top): Blue + Green
+
   // Blue top-left
   P(0,0,'R','blue');
   P(0,1,'N','blue');
   P(0,2,'Q','blue');
   P(0,3,'K','blue');
 
-  P(1,2,'P','blue');
-  P(1,3,'B','blue');
-  P(1,4,'B','blue');
-  P(1,5,'P','blue');
-
-  P(2,1,'P','blue');
-  P(2,3,'P','blue');
-  P(2,4,'P','blue');
-  P(2,6,'P','blue');
-
   // Green top-right
   P(0,4,'K','green');
   P(0,5,'Q','green');
   P(0,6,'N','green');
   P(0,7,'R','green');
+
+  // Top inner structure
+  P(1,2,'P','blue');
+  P(1,3,'B','blue');
+  P(1,4,'B','green');
+  P(1,5,'P','green');
+
+  P(2,1,'P','blue');
+  P(2,3,'P','blue');
+  P(2,4,'P','green');
+  P(2,6,'P','green');
+
+  // Edge pawns near rooks
+  P(3,0,'P','blue');
+  P(3,7,'P','green');
 
   return b;
 }
